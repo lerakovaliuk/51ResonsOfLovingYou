@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>51 Причина</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 20px 0;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #ff6b6b;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Стиль блоку з причиною */
+        .reason-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            opacity: 0; /* Приховано для анімації */
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Клас, який додається JS, коли елемент видно */
+        .reason-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .number {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            font-weight: 700;
+            color: #444;
+        }
+
+        /* Стиль для фото всередині картки */
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: none; /* За замовчуванням приховано */
+        }
+        
+        .card-img.show {
+            display: block;
+        }
+
+        /* Декоративні елементи */
+        .heart-icon {
+            color: #ff6b6b;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>51 причина,<br>чому я тебе люблю ❤️</h1>
+        <p>Гортай вниз...</p>
+    </div>
+
+    <div class="container" id="feed">
+        </div>
+
+    <div class="footer">
+        З любов'ю назавжди ✨
+    </div>
+
+    <script>
+        // --- ТВОЇ ДАНІ (РЕДАГУВАТИ ТУТ) ---
+        // Якщо фото немає, просто видали поле img або залиш ""
+        const reasons = [
+            { text: "За твою щирість та відкритість.", img: "" }, 
+            { text: "З тобою мені спокійно і затишно.", img: "" },
+            { text: "Ти завжди віриш у мене більше, ніж я сама.", img: "" },
+            { text: "За твої гарні очі.", img: "" },
+            { text: "Ти причина мого щирого сміху.", img: "" },
+            { text: "Ти завжди підтримуєш мене.", img: "" },
+            { text: "За твою доброту та турботу.", img: "" },
+            { text: "Ти робиш моє життя яскравішим, бо ти справжнє сонечко.", img: "" },
+            { text: "Ти завжди розумієш мене без слів.", img: "" },
+            { text: "За твою красу, як зовнішню, так і внутрішню.", img: "" },
+            { text: "Ти робиш мене кращою версією себе.", img: "" },
+            { text: "Ти завжди поруч, коли мені це потрібно.", img: "" },
+            { text: "За кожне \"на добраніч, солодких снів киця.\"", img: "" },
+            { text: "За кожне миле відео в тт, яке ти мені кидаєш.", img: "" },
+            { text: "Твої теплі слова зігрівають моє серце.", img: "" },
+            { text: "Я стала добрішою до світу, бо в мене зʼявився такий клубочок щастя як ти.", img: "" },
+            { text: "За кожен раз коли ти називаєш мене \"киця\", \"манюня\", \"сонечко\", \"квіточка\".", img: "" },
+            { text: "За твою чесність.", img: "" },
+            { text: "Ти моє натхнення.", img: "" },
+            { text: "Ти причина чому мої дні тепер сповнені радістю.", img: "" },
+            { text: "За твою безмежну доброту до оточуючих.", img: "" },
+            { text: "За те, як ти захоплено розповідаєш про те, що любиш (фізику, фотографію, будь-що).", img: "" },
+            { text: "За твої голосові (так, навіть ті, де ти просто мовчиш чи шось екаєш мекаєш).", img: "" },
+            { text: "Твоє \"доброго ранку\" - це найтепліший початок дня.", img: "" },
+            { text: "Я готова розчинятися у твоїх обіймах.", img: "" },
+            { text: "За кожні цьомчики, зоровий контакт і дотики.", img: "" },
+            { text: "Ти мене завжди вислуховуєш.", img: "" },
+            { text: "Твій голос... слухала б його вічність.", img: "" },
+            { text: "У тебе дуже класний сміх.", img: "" },
+            { text: "Ти справді дуже розумна дівчинка.", img: "" },
+            { text: "За кожне валяння на дивані (пуфі чи як його) після тренувань.", img: "" },
+            { text: "За кожну нічну переписку.", img: "" },
+            { text: "І впринципі за кожну щиру розмову.", img: "" },
+            { text: "За те що заступаєшся за мене і захищала мене перед дівчатами.", img: "" },
+            { text: "В тебе афігееенські руки, гад дем я тічу.", img: "" },
+            { text: "В тебе гарна фігура і ногиии, від яких я теж тічу.", img: "" },
+            { text: "За перегляд фільмів з тобою while cuddling.", img: "" },
+            { text: "Ти дуже ніжна до мене.", img: "" },
+            { text: "Я ще ніколи не відчувала себе такою коханою.", img: "" },
+            { text: "Ти моє світло у похмурі дні.", img: "" },
+            { text: "У тебе класне почуття гумору.", img: "" },
+            { text: "З тобою цікава будь-яка розмова.", img: "" },
+            { text: "За те як ти ми з тобою відчуваємо одне одну.", img: "" },
+            { text: "Коли я морально виснажена, все що я хочу - це твої обійми.", img: "" },
+            { text: "За всі твої милі красиві штуки, які ти мені робила своїми руками.", img: "" },
+            { text: "У мене ще ні з ким так не сходилися смаки ледь не в усьому.", img: "" },
+            { text: "За твої червоні щічки.", img: "" },
+            { text: "Запах... звісно запах.", img: "" },
+            { text: "Ти дуже обережна до мене і завжди питаєш про мої почуття.", img: "" },
+            { text: "Кожен день проведений з тобою - це ще один щасливий спогад.", img: "" },
+            { text: "Ти моя душа.", img: "" },
+        ];
+
+        const feed = document.getElementById('feed');
+
+        // Створення карток
+        reasons.forEach((reason, index) => {
+            const card = document.createElement('div');
+            card.className = 'reason-card';
+            
+            let imgHTML = '';
+            if(reason.img && reason.img !== "") {
+                imgHTML = `<img src="${reason.img}" class="card-img show" loading="lazy">`;
+            }
+
+            card.innerHTML = `
+                <div class="number">Причина #${index + 1}</div>
+                <div class="text"><span class="heart-icon">❤️</span> ${reason.text}</div>
+                ${imgHTML}
+            `;
+            feed.appendChild(card);
+        });
+
+        // Анімація при скролі
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reason-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
